@@ -192,8 +192,9 @@ function OpenArtifact({ shown, others }: { shown: ResolvedArtifactPanel; others:
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
       toast.success("PDF downloaded", { id });
     } catch (err) {
-      console.error("[artifact-pdf] failed", err);
-      toast.error("Couldn't make the PDF", { id });
+      console.error("[artifact-pdf] FAILED:", err);
+      const reason = err instanceof Error ? err.message : String(err);
+      toast.error(`Couldn't make the PDF: ${reason}`, { id });
     }
   };
   const showVersion = (next: number) => openArtifactPanel(identity, next === versions.length - 1 ? null : next);
